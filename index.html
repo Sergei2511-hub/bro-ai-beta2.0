@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09111f">
+  <meta name="description" content="BRO AI — personal finance beta">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <title>BRO AI — Finance Beta</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08111e;--panel:#111d2d;--panel2:#17263a;--line:#263a53;--text:#f1f6fc;--muted:#94a8bf;--blue:#78b9ff;--green:#62d6a4;--red:#ff8d95;--gold:#ffd28a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#1b3a5e 0,transparent 42%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:980px;margin:auto;padding:env(safe-area-inset-top) 16px calc(30px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 25px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.5px;font-size:19px}.logo{width:40px;height:40px;border:1px solid #54779b;border-radius:13px;background:linear-gradient(145deg,#24496f,#101c2d);display:grid;place-items:center;font-size:23px}.brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:2px;margin-top:3px}.actions{display:flex;gap:8px;align-items:center}.pill,.ghost{border:1px solid var(--line);background:#101d2d;color:var(--text);border-radius:10px;padding:9px 11px;font-size:12px}.status{font-size:9px;letter-spacing:1px;color:var(--green)}.hero{padding:22px 0 25px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.8px;color:var(--blue);text-transform:uppercase}.hero h1{font-size:clamp(30px,7vw,48px);line-height:1.05;letter-spacing:-1.5px;margin:12px 0}.sub{color:var(--muted);line-height:1.55;max-width:600px;margin:0}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin:14px 0 18px;overflow:auto}.tab{white-space:nowrap;background:none;border:0;color:var(--muted);padding:12px 13px;border-bottom:2px solid transparent}.tab.active{color:var(--text);border-color:var(--blue)}.card{background:linear-gradient(140deg,#162a42,#111c2c);border:1px solid #2c4663;border-radius:18px;padding:21px;margin-bottom:13px}.muted{color:var(--muted);font-size:12px}.balance{font-size:37px;font-weight:800;letter-spacing:-1px;margin:8px 0}.green{color:var(--green)}.red{color:var(--red)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0}.metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.metric strong{display:block;font-size:22px;margin-top:8px}.metric span{font-size:12px;color:var(--muted)}.sectionTitle{font-weight:750;margin:20px 0 12px}.insight{background:#12253a;border:1px solid #294966;border-radius:14px;padding:15px;line-height:1.55;color:#c8d7e8;font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #203148}.item:last-child{border:0}.item small{display:block;color:var(--muted);margin-top:4px}.amount{font-weight:750;white-space:nowrap}.form{display:grid;gap:11px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#091523;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--blue)}.btn{border:0;border-radius:11px;padding:13px 16px;background:linear-gradient(100deg,#4488c7,#83c1ff);color:#061321;font-weight:800}.btn.secondary{background:#203650;color:var(--text);border:1px solid #34516f}.btn.danger{background:#482630;color:#ffdce0;border:1px solid #75404a}.btn:disabled{opacity:.5}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.barrow{margin:15px 0}.barhead{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}.track{height:8px;background:#26384d;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#4c8bc6,#9bd0ff);border-radius:20px}.notice{padding:12px;border-radius:10px;background:#1d2c3e;color:#c9d9e9;font-size:12px;margin-top:10px}.notice.good{border:1px solid #28634f;color:#a9f0d0}.notice.warn{border:1px solid #735b35;color:#ffe0a8}.empty{color:var(--muted);text-align:center;padding:24px 8px;font-size:13px}.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.plan{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.plan b{display:block;font-size:19px;margin:8px 0}.plan small{color:var(--muted);font-size:10px}.footer{color:#758aa2;text-align:center;font-size:10px;padding:24px 0 8px}.hidden{display:none!important}.safe{font-size:11px;color:var(--muted);line-height:1.5;margin-top:14px}
+    @media(min-width:700px){.wrap{padding-left:28px;padding-right:28px}.hero{padding:35px 0}.dashboard{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}.dashboard .card{margin:0}.wide{grid-column:1/-1}}
+    @media(max-width:420px){.status{display:none}.grid{gap:8px}.metric{padding:14px}.balance{font-size:32px}.pricing{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">B</div><div>BRO <span style="color:#78b9ff">AI</span><small>FINANCIAL INTELLIGENCE</small></div></div>
+    <div class="actions"><span class="status">● BETA · LOCAL DATA</span><button class="pill" id="langBtn">EN / UK</button></div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow" data-i="eyebrow">YOUR PERSONAL FINANCE COPILOT</div>
+    <h1 data-i="headline">Your money.<br>Your intelligence.</h1>
+    <p class="sub" data-i="sub">Understand your spending, plan your budget and make clearer financial decisions.</p>
+  </section>
+  <nav class="tabs">
+    <button class="tab active" data-tab="home" data-i="tabHome">Overview</button>
+    <button class="tab" data-tab="transactions" data-i="tabTransactions">Transactions</button>
+    <button class="tab" data-tab="budget" data-i="tabBudget">Budget</button>
+    <button class="tab" data-tab="assistant" data-i="tabAssistant">BRO Assistant</button>
+    <button class="tab" data-tab="settings" data-i="tabSettings">Settings</button>
+  </nav>
+  <main>
+    <section id="home" class="view">
+      <div class="dashboard">
+        <div class="card">
+          <div class="muted" data-i="totalBalance">Your tracked balance</div>
+          <div class="balance" id="balance">$0.00</div>
+          <div class="green" style="font-size:12px" data-i="localOnly">Based on entries saved on this device</div>
+        </div>
+        <div class="grid" style="margin:0">
+          <div class="metric"><span data-i="income">Income</span><strong class="green" id="income">$0</strong></div>
+          <div class="metric"><span data-i="expenses">Expenses</span><strong class="red" id="expenses">$0</strong></div>
+        </div>
+        <div class="panel wide">
+          <div class="row"><b data-i="recent">Recent activity</b><button class="ghost" data-go="transactions" data-i="seeAll">See all</button></div>
+          <div class="list" id="recentList"></div>
+        </div>
+        <div class="insight wide"><b data-i="broInsight">BRO insight</b><div id="insightText" style="margin-top:6px" data-i="insightDefault">Add a few transactions and BRO will summarize your cash flow.</div></div>
+      </div>
+    </section>
+
+    <section id="transactions" class="view hidden">
+      <div class="panel">
+        <div class="sectionTitle" data-i="addTransaction">Add transaction</div>
+        <form id="txForm" class="form">
+          <div class="formgrid">
+            <div class="field"><label data-i="type">Type</label><select id="txType"><option value="expense" data-i="expense">Expense</option><option value="income" data-i="incomeOpt">Income</option></select></div>
+            <div class="field"><label data-i="currency">Currency</label><select id="txCurrency"><option>USD</option><option>UAH</option><option>EUR</option><option>GBP</option></select></div>
+          </div>
+          <div class="field"><label data-i="description">Description</label><input id="txDescription" required maxlength="70" placeholder="Groceries, salary…" data-ph="descriptionPh"></div>
+          <div class="formgrid">
+            <div class="field"><label data-i="amount">Amount</label><input id="txAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
+            <div class="field"><label data-i="category">Category</label><select id="txCategory"><option value="Food">Food / Їжа</option><option value="Housing">Housing / Житло</option><option value="Transport">Transport / Транспорт</option><option value="Health">Health / Здоров'я</option><option value="Shopping">Shopping / Покупки</option><option value="Salary">Salary / Зарплата</option><option value="Other">Other / Інше</option></select></div>
+          </div>
+          <button class="btn" type="submit" data-i="saveTransaction">Save transaction</button>
+        </form>
+        <div class="safe" data-i="txSafe">Transactions are stored only in this browser on this device. No bank account is connected.</div>
+      </div>
+      <div class="sectionTitle" data-i="allTransactions">All transactions</div>
+      <div class="panel list" id="allList"></div>
+    </section>
+
+    <section id="budget" class="view hidden">
+      <div class="panel">
+        <div class="sectionTitle" data-i="monthlyBudget">Monthly spending limit</div>
+        <form id="budgetForm" class="form">
+          <div class="field"><label data-i="budgetAmount">Budget amount (selected currency)</label><input id="budgetAmount" type="number" min="0" step="0.01" placeholder="1500"></div>
+          <div class="field"><label data-i="budgetCurrency">Budget currency</label><select id="budgetCurrency"><option>USD</option><option>UAH</option><option>EUR</option><option>GBP</option></select></div>
+          <button class="btn" type="submit" data-i="saveBudget">Save budget</button>
+        </form>
+      </div>
+      <div class="sectionTitle" data-i="budgetProgress">Budget progress</div>
+      <div class="panel" id="budgetProgress"></div>
+      <p class="safe" data-i="currencyNote">Different currencies are shown separately; BRO does not guess exchange rates.</p>
+    </section>
+
+    <section id="assistant" class="view hidden">
+      <div class="panel">
+        <div class="eyebrow">BRO AI · BETA ASSISTANT</div>
+        <div class="sectionTitle" data-i="assistantTitle">Your finance companion</div>
+        <p class="sub" style="font-size:13px" data-i="assistantIntro">Ask for a simple explanation or a budgeting tip. This beta uses local demo logic, not a connected AI model.</p>
+        <div class="field" style="margin-top:16px"><label data-i="yourQuestion">Your question</label><input id="question" maxlength="300" placeholder="How can I reduce spending?" data-ph="questionPh"></div>
+        <button class="btn" id="askBtn" style="margin-top:10px" data-i="askBro">Ask BRO</button>
+        <div id="answer" class="notice hidden" aria-live="polite"></div>
+        <div class="safe" data-i="assistantSafe">BRO AI beta is educational only. It does not provide regulated investment, tax or legal advice and cannot move money.</div>
+      </div>
+    </section>
+
+    <section id="settings" class="view hidden">
+      <div class="panel">
+        <div class="sectionTitle" data-i="settingsTitle">Preferences & data</div>
+        <div class="field"><label data-i="defaultCurrency">Display currency</label><select id="displayCurrency"><option>USD</option><option>UAH</option><option>EUR</option><option>GBP</option></select></div>
+        <div class="row" style="margin-top:15px"><span data-i="exportData">Export transactions (CSV)</span><button class="btn secondary" id="exportBtn" data-i="export">Export</button></div>
+        <div class="row" style="margin-top:18px"><span data-i="loadSample">Load sample data</span><button class="ghost" id="sampleBtn" data-i="load">Load</button></div>
+        <div class="row" style="margin-top:18px"><span data-i="deleteData">Delete all local data</span><button class="btn danger" id="resetBtn" data-i="delete">Delete</button></div>
+        <div class="safe" data-i="privacy">Data stays in this browser's local storage. Clearing browser data or changing devices may remove it. Export backups regularly. This beta has no account sync or cloud backup.</div>
+      </div>
+      <div class="sectionTitle" data-i="plans">Plans (preview)</div>
+      <div class="pricing">
+        <div class="plan">FREE<b>$0</b><small data-i="basic">Basic personal tools</small></div>
+        <div class="plan" style="border-color:#527da8">PRO<b>$4.99</b><small data-i="monthly">per month</small></div>
+        <div class="plan">PRO YEARLY<b>$100</b><small data-i="yearly">per year</small></div>
+      </div>
+      <p class="safe" data-i="plansNote">Subscriptions are not for sale in this beta. No billing is connected.</p>
+    </section>
+  </main>
+  <div class="footer">BRO AI BETA 0.2 · <span data-i="footer">Private preview · Not a bank</span></div>
+</div>
+<script>
+const dict={
+en:{eyebrow:"YOUR PERSONAL FINANCE COPILOT",headline:"Your money.<br>Your intelligence.",sub:"Understand your spending, plan your budget and make clearer financial decisions.",tabHome:"Overview",tabTransactions:"Transactions",tabBudget:"Budget",tabAssistant:"BRO Assistant",tabSettings:"Settings",totalBalance:"Your tracked balance",localOnly:"Based on entries saved on this device",income:"Income",expenses:"Expenses",recent:"Recent activity",seeAll:"See all",broInsight:"BRO insight",insightDefault:"Add a few transactions and BRO will summarize your cash flow.",addTransaction:"Add transaction",type:"Type",expense:"Expense",incomeOpt:"Income",currency:"Currency",description:"Description",descriptionPh:"Groceries, salary…",amount:"Amount",category:"Category",saveTransaction:"Save transaction",txSafe:"Transactions are stored only in this browser on this device. No bank account is connected.",allTransactions:"All transactions",monthlyBudget:"Monthly spending limit",budgetAmount:"Budget amount (selected currency)",budgetCurrency:"Budget currency",saveBudget:"Save budget",budgetProgress:"Budget progress",currencyNote:"Different currencies are shown separately; BRO does not guess exchange rates.",assistantTitle:"Your finance companion",assistantIntro:"Ask for a simple explanation or a budgeting tip. This beta uses local demo logic, not a connected AI model.",yourQuestion:"Your question",questionPh:"How can I reduce spending?",askBro:"Ask BRO",assistantSafe:"BRO AI beta is educational only. It does not provide regulated investment, tax or legal advice and cannot move money.",settingsTitle:"Preferences & data",defaultCurrency:"Display currency",exportData:"Export transactions (CSV)",export:"Export",loadSample:"Load sample data",load:"Load",deleteData:"Delete all local data",delete:"Delete",privacy:"Data stays in this browser's local storage. Clearing browser data or changing devices may remove it. Export backups regularly. This beta has no account sync or cloud backup.",plans:"Plans (preview)",basic:"Basic personal tools",monthly:"per month",yearly:"per year",plansNote:"Subscriptions are not for sale in this beta. No billing is connected.",footer:"Private preview · Not a bank",empty:"No transactions yet. Add your first transaction.",saved:"Saved on this device.",confirmDelete:"Delete all locally saved BRO AI data?",budgetEmpty:"Set a budget to see progress.",spent:"Spent",left:"Remaining",over:"Over budget",assistantAnswer:"Based on the data you entered, start by reviewing recurring expenses, setting a realistic weekly limit and tracking purchases for seven days. This is general educational guidance, not a personalized regulated recommendation.",needData:"Add transactions first so BRO can analyze your cash flow.",noQuestion:"Please enter a question.",loaded:"Sample transactions loaded.",csv:"Date,Type,Description,Category,Currency,Amount"}
+,uk:{eyebrow:"ТВІЙ ПЕРСОНАЛЬНИЙ ФІНАНСОВИЙ ПОМІЧНИК",headline:"Твої гроші.<br>Твій інтелект.",sub:"Розумій витрати, плануй бюджет і приймай зваженіші фінансові рішення.",tabHome:"Огляд",tabTransactions:"Операції",tabBudget:"Бюджет",tabAssistant:"Помічник BRO",tabSettings:"Налаштування",totalBalance:"Облікований баланс",localOnly:"На основі записів на цьому пристрої",income:"Доходи",expenses:"Витрати",recent:"Останні операції",seeAll:"Усі",broInsight:"Порада BRO",insightDefault:"Додай кілька операцій, і BRO підсумує рух коштів.",addTransaction:"Додати операцію",type:"Тип",expense:"Витрата",incomeOpt:"Дохід",currency:"Валюта",description:"Опис",descriptionPh:"Продукти, зарплата…",amount:"Сума",category:"Категорія",saveTransaction:"Зберегти операцію",txSafe:"Операції зберігаються лише в цьому браузері на цьому пристрої. Банківський рахунок не підключено.",allTransactions:"Усі операції",monthlyBudget:"Місячний ліміт витрат",budgetAmount:"Сума бюджету (обрана валюта)",budgetCurrency:"Валюта бюджету",saveBudget:"Зберегти бюджет",budgetProgress:"Виконання бюджету",currencyNote:"Різні валюти показуються окремо; BRO не вигадує курси валют.",assistantTitle:"Твій фінансовий помічник",assistantIntro:"Попроси просте пояснення або пораду щодо бюджету. Ця бета використовує локальну демонстраційну логіку, а не підключену модель ШІ.",yourQuestion:"Твоє запитання",questionPh:"Як скоротити витрати?",askBro:"Запитати BRO",assistantSafe:"Бета BRO AI має освітній характер. Вона не надає регульованих інвестиційних, податкових чи юридичних консультацій і не переказує гроші.",settingsTitle:"Налаштування та дані",defaultCurrency:"Валюта відображення",exportData:"Експорт операцій (CSV)",export:"Експорт",loadSample:"Завантажити приклад даних",load:"Завантажити",deleteData:"Видалити всі локальні дані",delete:"Видалити",privacy:"Дані залишаються в локальному сховищі браузера. Очищення даних браузера або зміна пристрою може їх видалити. Регулярно експортуй резервні копії. У бета-версії немає синхронізації чи хмарної копії.",plans:"Тарифи (попередній перегляд)",basic:"Базові особисті інструменти",monthly:"на місяць",yearly:"на рік",plansNote:"У цій бета-версії підписки недоступні для купівлі. Оплата не підключена.",footer:"Приватна бета · Не є банком",empty:"Операцій поки немає. Додай першу.",saved:"Збережено на цьому пристрої.",confirmDelete:"Видалити всі локально збережені дані BRO AI?",budgetEmpty:"Встанови бюджет, щоб побачити прогрес.",spent:"Витрачено",left:"Залишок",over:"Перевищення бюджету",assistantAnswer:"За введеними даними почни з перегляду регулярних витрат, встанови реалістичний тижневий ліміт і відстежуй покупки протягом семи днів. Це загальна освітня порада, а не персональна регульована рекомендація.",needData:"Спочатку додай операції, щоб BRO міг проаналізувати рух коштів.",noQuestion:"Будь ласка, введи запитання.",loaded:"Демонстраційні операції завантажено.",csv:"Дата,Тип,Опис,Категорія,Валюта,Сума"}};
+let lang="en", txs=JSON.parse(localStorage.getItem("bro_txs")||"[]"), budget=JSON.parse(localStorage.getItem("bro_budget")||"null"), displayCurrency=localStorage.getItem("bro_currency")||"USD";
+const $=id=>document.getElementById(id), t=()=>dict[lang];
+function money(n,c){try{return new Intl.NumberFormat(lang==="uk"?"uk-UA":"en-US",{style:"currency",currency:c,maximumFractionDigits:2}).format(n)}catch{return `${n.toFixed(2)} ${c}`}}
+function save(){localStorage.setItem("bro_txs",JSON.stringify(txs));localStorage.setItem("bro_budget",JSON.stringify(budget));localStorage.setItem("bro_currency",displayCurrency)}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(t()[k])el.innerHTML=t()[k]});document.querySelectorAll("[data-ph]").forEach(el=>{el.placeholder=t()[el.dataset.ph]||""});$("langBtn").textContent=lang==="en"?"EN / UK":"UK / EN";render()}
+function showTab(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id))}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.go)));
+$("langBtn").onclick=()=>{lang=lang==="en"?"uk":"en";applyLang()};
+$("txForm").onsubmit=e=>{e.preventDefault();const amount=Number($("txAmount").value);if(!(amount>0))return;txs.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:new Date().toISOString(),type:$("txType").value,description:$("txDescription").value.trim(),category:$("txCategory").value,currency:$("txCurrency").value,amount});save();$("txForm").reset();render();showTab("transactions")};
+$("budgetForm").onsubmit=e=>{e.preventDefault();const amount=Number($("budgetAmount").value);if(amount>=0){budget={amount,currency:$("budgetCurrency").value};save();render()}};
+$("displayCurrency").value=displayCurrency;$("displayCurrency").onchange=e=>{displayCurrency=e.target.value;save();render()};
+$("askBtn").onclick=()=>{const q=$("question").value.trim();$("answer").classList.remove("hidden");$("answer").textContent=q?(txs.length?t().assistantAnswer:t().needData):t().noQuestion};
+$("exportBtn").onclick=()=>{const rows=[[t().csv],...txs.map(x=>[new Date(x.date).toLocaleDateString(),x.type,x.description,x.category,x.currency,x.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="bro-ai-transactions.csv";a.click();URL.revokeObjectURL(a.href)};
+$("sampleBtn").onclick=()=>{if(!txs.length){const d=new Date();txs=[{id:"s1",date:d.toISOString(),type:"income",description:"Salary / Зарплата",category:"Salary",currency:"USD",amount:3200},{id:"s2",date:d.toISOString(),type:"expense",description:"Groceries / Продукти",category:"Food",currency:"USD",amount:240},{id:"s3",date:d.toISOString(),type:"expense",description:"Transport / Транспорт",category:"Transport",currency:"USD",amount:85}];save();render();alert(t().loaded)}};
+$("resetBtn").onclick=()=>{if(confirm(t().confirmDelete)){txs=[];budget=null;localStorage.removeItem("bro_txs");localStorage.removeItem("bro_budget");render()}};
+function txRow(x){const sign=x.type==="income"?"+":"−";return `<div class="item"><div><b>${esc(x.description)}</b><small>${new Date(x.date).toLocaleDateString()} · ${esc(x.category)}</small></div><div class="amount ${x.type==="income"?"green":"red"}">${sign}${money(x.amount,x.currency)}</div></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){const month=new Date().toISOString().slice(0,7), current=txs.filter(x=>x.date.slice(0,7)===month);const sum=(type,curr)=>current.filter(x=>x.type===type&&x.currency===curr).reduce((a,x)=>a+x.amount,0);const inc=sum("income",displayCurrency),out=sum("expense",displayCurrency);$("balance").textContent=money(inc-out,displayCurrency);$("income").textContent=money(inc,displayCurrency);$("expenses").textContent=money(out,displayCurrency);$("recentList").innerHTML=txs.slice(0,4).map(txRow).join("")||`<div class="empty">${t().empty}</div>`;$("allList").innerHTML=txs.map(txRow).join("")||`<div class="empty">${t().empty}</div>`;const totalExpense=current.filter(x=>x.type==="expense").reduce((a,x)=>a+x.amount,0);$("insightText").textContent=txs.length?(lang==="en"?`You have ${txs.length} recorded transactions. This month, tracked income in ${displayCurrency} is ${money(inc,displayCurrency)} and tracked expenses are ${money(out,displayCurrency)}. Amounts in other currencies are not converted.`:`Записано операцій: ${txs.length}. Цього місяця обліковані доходи в ${displayCurrency}: ${money(inc,displayCurrency)}, витрати: ${money(out,displayCurrency)}. Інші валюти не конвертуються.`):t().insightDefault; if(budget){const spent=current.filter(x=>x.type==="expense"&&x.currency===budget.currency).reduce((a,x)=>a+x.amount,0),pct=budget.amount?Math.min(100,spent/budget.amount*100):0;$("budgetProgress").innerHTML=`<div class="row"><b>${money(spent,budget.currency)} ${t().spent.toLowerCase()}</b><b>${money(budget.amount,budget.currency)}</b></div><div class="track" style="margin:13px 0"><div class="fill" style="width:${pct}%"></div></div><div class="muted">${spent>budget.amount?t().over:t().left}: ${money(Math.abs(budget.amount-spent),budget.currency)} · ${pct.toFixed(0)}%</div>`}else $("budgetProgress").innerHTML=`<div class="empty">${t().budgetEmpty}</div>`}
+applyLang();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>

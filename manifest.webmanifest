@@ -1,0 +1,17 @@
+{
+  "name": "BRO AI Finance Beta",
+  "short_name": "BRO AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08111e",
+  "theme_color": "#09111f",
+  "description": "BRO AI personal finance beta",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
